@@ -1,0 +1,324 @@
+:root {
+  --tree-width: 280px;
+  --bg: #1e1e1e;
+  --bg-sidebar: #252526;
+  --bg-hover: #2a2d2e;
+  --border: #3c3c3c;
+  --text: #cccccc;
+  --text-dim: #858585;
+  --accent: #3794ff;
+  --error: #f14c4c;
+  --toolbar-h: 38px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 0 0.35rem;
+  min-height: 34px;
+  background: #252526;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 220px;
+  min-width: 0;
+  padding: 0.4rem 0.5rem 0.45rem 0.65rem;
+  margin-bottom: -1px;
+  font-size: 12px;
+  color: var(--text-dim);
+  background: #2d2d2d;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.tab.active {
+  color: var(--text);
+  background: var(--bg);
+  border-color: var(--bg);
+  padding-bottom: 0.5rem;
+}
+
+.tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.tab-dirty-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+  align-self: center;
+}
+
+.tab-dirty-dot[hidden] {
+  display: none !important;
+}
+
+.tab-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 -0.1rem 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tab-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.toolbar {
+  height: var(--toolbar-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border);
+  -webkit-app-region: drag;
+}
+
+.toolbar .path {
+  -webkit-app-region: no-drag;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.tree-pane {
+  width: var(--tree-width);
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tree-pane-header {
+  padding: 0.45rem 0.65rem;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tree-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 0.35rem 0;
+}
+
+.tree-error {
+  padding: 0.65rem;
+  color: var(--error);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.tree-empty {
+  padding: 0.65rem;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.tree-node {
+  user-select: none;
+}
+
+.tree-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.15rem 0.5rem 0.15rem 0.35rem;
+  cursor: pointer;
+  line-height: 1.35;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.tree-row:hover {
+  background: var(--bg-hover);
+}
+
+.tree-row.selected {
+  background: rgba(55, 148, 255, 0.2);
+  outline: 1px solid rgba(55, 148, 255, 0.35);
+}
+
+.tree-chevron {
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.tree-chevron.leaf {
+  visibility: hidden;
+}
+
+.tree-chevron.expanded::before {
+  content: '▼';
+  font-size: 9px;
+}
+
+.tree-chevron.collapsed::before {
+  content: '▶';
+  font-size: 9px;
+}
+
+.tree-name {
+  color: #569cd6;
+  word-break: break-all;
+}
+
+.tree-attrs {
+  color: #9cdcfe;
+  opacity: 0.85;
+  word-break: break-all;
+}
+
+.tree-value {
+  color: #ce9178;
+  margin-left: 0.35rem;
+  word-break: break-word;
+}
+
+.tree-value::before {
+  content: '= ';
+  color: #858585;
+  font-weight: normal;
+}
+
+.tree-value--bare::before {
+  content: none;
+}
+
+.tree-name--muted {
+  color: #858585;
+  font-style: italic;
+  font-weight: normal;
+}
+
+.gutter {
+  width: 5px;
+  flex-shrink: 0;
+  min-height: 0;
+  background: var(--bg-sidebar);
+  cursor: col-resize;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.gutter:hover {
+  background: #2a2d2e;
+}
+
+.editor-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-wrap {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+#editor-mount {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Monaco often computes ~0 height inside nested flex; pin widget to the mount box */
+#editor-mount .monaco-editor {
+  position: absolute !important;
+  inset: 0;
+}
+
+.editor-wrap.editor-wrap--idle .monaco-editor {
+  opacity: 0.25;
+  pointer-events: none;
+}
